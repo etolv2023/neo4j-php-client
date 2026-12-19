@@ -298,6 +298,11 @@ trait CypherSequenceTrait
         return $this->toArray();
     }
 
+    protected function precomputedRecursiveArray(): ?array
+    {
+        return null;
+    }
+
     /**
      * Returns the sequence as an array.
      *
@@ -305,6 +310,11 @@ trait CypherSequenceTrait
      */
     final public function toRecursiveArray(): array
     {
+        $values = $this->precomputedRecursiveArray();
+        if ($values !== null) {
+            return $values;
+        }
+
         return $this->map(static function ($x) {
             if ($x instanceof CypherSequence) {
                 return $x->toRecursiveArray();
